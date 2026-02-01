@@ -54,7 +54,6 @@ This project was created as a front-end practice exercise focusing on:
 ## 👨‍💻 Author
 
 Filip Mihajloski  
-2025
-
+2026
 ## 📦 Project Structure
 
