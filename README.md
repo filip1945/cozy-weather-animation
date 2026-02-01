@@ -55,5 +55,4 @@ This project was created as a front-end practice exercise focusing on:
 
 Filip Mihajloski  
 2026
-## 📦 Project Structure
 
