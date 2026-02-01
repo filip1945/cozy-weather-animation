@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <title>Title</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+<body>
+<div id="pole">
+    <h1>Sit back, relax and get cozy</h1>
+    <div id="kopcinja">
+    <button class="kopce" onclick="startSnow()">Cozy Snow fall</button>
+    <button class="kopce" onclick="startRain()">Cozy Rain fall</button>
+    </div>
+</div>
+
+<style>
+    .kopce {
+        background-color: darkblue;
+        border-radius: 20px;
+        width: 110px;
+        border: none;
+        color: white;
+        height: 30px;
+
+    }
+    .kopce:hover {
+        background-color: deepskyblue;
+    }
+    #kopcinja {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        top: 63%;
+        left: 37%;
+        gap: 10px;
+        z-index: 3;
+    }
+    body{
+        overflow-x: hidden;
+        background-color: lightblue;
+    }
+    h1{
+        color: darkblue;
+        font-size: 70px;
+       position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 2;
+        transform: translate(-50%, -50%);
+        font-family: Quicksand;
+    }
+    #pole{
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+    }
+
+    #snegulka{
+        width: 50px;
+        height: 50px;
+        z-index: 1;
+    }
+    footer{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: static;
+    }
+</style>
+<script>
+    let mode = "snow";
+    function novaSnegulka(){
+        if(mode !== "snow"){
+            return;
+        }
+        var pole = document.getElementById("pole");
+        var x = Math.floor(Math.random() * window.innerWidth);
+
+        let div = document.createElement("div");
+        div.className = "povrsina";
+        div.style.position = "absolute";
+        div.style.top = "-50px";
+        div.style.left = x + "px";
+        div.style.pointerEvents = "none";
+
+
+        let img = document.createElement("img");
+        img.src = "https://cdn-icons-png.flaticon.com/512/642/642102.png";
+        img.width = 50;
+        img.height = 50;
+
+        div.appendChild(img);
+        pole.appendChild(div);
+
+
+        var povrsina = pole.lastElementChild;
+
+        var vreme = 2000 + Math.random() * 3000;
+
+        anime({
+            targets: povrsina,
+            top: [-50, window.innerHeight],
+            duration: vreme,
+            easing: "linear",
+            complete: function(){
+                povrsina.remove();
+                novaSnegulka();
+            }
+        });
+    }
+
+    for(let i=0; i<10; i++) novaSnegulka();
+
+    function dozd(){
+        if(mode !== "rain"){
+            return;
+        }
+        var pole = document.getElementById("pole");
+        var x = Math.floor(Math.random() * window.innerWidth);
+
+        let div = document.createElement("div");
+        div.className = "povrsina";
+        div.style.position = "absolute";
+        div.style.top = "-50px";
+        div.style.left = x + "px";
+        div.style.pointerEvents = "none";
+
+
+        let img = document.createElement("img");
+        img.src = "https://cdn-icons-png.flaticon.com/512/414/414974.png\n"
+        ;
+        img.width = 20;
+        img.height = 20;
+
+        div.appendChild(img);
+        pole.appendChild(div);
+
+
+        var povrsina = pole.lastElementChild;
+
+        var vreme = 2000 + Math.random() * 3000;
+
+        anime({
+            targets: povrsina,
+            top: [-50, window.innerHeight],
+            duration: vreme,
+            easing: "linear",
+            complete: function(){
+                povrsina.remove();
+                dozd();
+            }
+        });
+    }
+    function startSnow(){
+        mode = "snow";
+        for(let i=0; i<10; i++){
+            novaSnegulka();
+        }
+    }
+
+    function startRain(){
+        mode = "rain";
+        for(let i=0; i<10; i++){
+            dozd();
+        }
+    }
+
+    for(let i=0; i<10; i++) novaSnegulka();
+
+</script>
+<footer><p class="footer-copy">&copy; 2025 Филип Михајлоски. Сите права задржани.</p></footer>
+</body>
+</html>
